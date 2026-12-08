@@ -9,5 +9,10 @@ urlpatterns = [
     path('register/',views.register),
     path('register/formsave',views.formsave),
     path('viewdata/',views.viewdata),
-    path('delete/<int:id',views.delete),
+    # path('delete/<int:id',views.delete),
+    path('delete/',views.delete),
+    path('update/',views.update),
+    path("update/form_update",views.form_update),
+
 ]
+

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+</head>
+<body>
+    {% include 'nav.html' %}
+    <center>
+       
+    <form action="form_update" method="post" style="border:2px solid purple; width: 500px; height: 500px; margin-top: 40px; border-radius: 20px;">
+        {% csrf_token %}
+
+        {% for i in data %}
+        <h1 style="margin-top: 8px;">Update form</h1>
+         <br>
+         <input type="hidden" name="id" value="{{i.id}}">
+        <input type="text" name="fullname" placeholder="Enter Your Full-Name" value="{{i.fullname}}" style="height: 45px; width: 330px; text-align: center; border-radius: 5px; border-color:blueviolet" >
+        <br><br>
+        <input type="text" name="email" placeholder="Enter your Email" value="{{i.email}}" style="height: 45px; width: 330px; text-align: center; border-radius: 5px;  border-color:blueviolet">
+        <br><br>
+        
+        <input type="text" name="password" placeholder="Enter your Password" value="{{i.password}}" style="height: 45px; width: 330px; text-align: center; border-radius: 5px;  border-color:blueviolet">
+        <br><br>
+        <input type="text" name="contact" placeholder="Enter your contact" value="{{i.contact}}" style="height: 45px; width: 330px; text-align: center; border-radius: 5px;  border-color:blueviolet">
+        <br><br>
+        <input type="text" name="city" placeholder="Enter Your City" value="{{i.city}}" style="height: 45px; width: 330px; text-align: center; border-radius: 5px;  border-color:blueviolet">
+        <br><br>
+        {% endfor %}
+        <button style="width: 120px; height: 40px; border-color:blueviolet; border-radius: 5px; font-weight: 600; ">Register</button>
+
+
+    </form>
+    </center>
+
+</body>
+</html>
