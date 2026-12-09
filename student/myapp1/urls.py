@@ -13,6 +13,8 @@ urlpatterns = [
     path('delete/',views.delete),
     path('update/',views.update),
     path("update/form_update",views.form_update),
-
+    path('login/',views.login),
+    path("login_save/",views.login_save),
+    path('logout/',views.logout),
 ]
 

@@ -60,6 +60,23 @@ def form_update(request):
         return redirect("/viewdata")
     else:
         return "Error"     
+
+
+def login(request):
+    return render(request,"login.html")
       
+def login_save(request):
+    if request.method=="POST":
+        nm=request.POST["name"]
+        ps=request.POST["password"]
+
+        data=reg.objects.filter(fullname=nm,password=ps)
+        if data:
+            return render(request,"dashboard.html")
+        else:
+            return redirect("/login")
+
+def logout(request):
+    return redirect("/login")
 
 
