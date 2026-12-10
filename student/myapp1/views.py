@@ -67,16 +67,40 @@ def login(request):
       
 def login_save(request):
     if request.method=="POST":
+        
         nm=request.POST["name"]
         ps=request.POST["password"]
 
         data=reg.objects.filter(fullname=nm,password=ps)
         if data:
+            request.session['username']=nm   #session start
+            
             return render(request,"dashboard.html")
         else:
             return redirect("/login")
 
+
+
+def dashboard(request):
+    if request.session.get("username") is not None:
+        email=request.session.get("username")
+        data=reg.objects.filter(email=email)
+        
+        return render(request,"dashboard.html",{'data':data})
+    else:
+        return redirect("/login")
+        
+
 def logout(request):
+    del request.session['username']   #session End
     return redirect("/login")
 
 
+def add_cookie(request):
+    msg=HttpResponse("Cookes Set")
+    msg.set_cookie("shirt","Red")
+    return msg
+
+def view_cookie(request):
+    s=request.COOKIES["shirt"]
+    return HttpResponse("The color of shirt is "+s)

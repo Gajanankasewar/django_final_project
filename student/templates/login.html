@@ -12,10 +12,11 @@
      {% include 'nav.html' %}
     <center>
     <form action="/login_save/" method="post">
-    {% csrf_token %} 
+
+        {% csrf_token %} 
     <input type="text" name="name" placeholder="Enter Your NAME">
     <br><br>
-    <input type="text" name="password" placeholder="Enter Your password">
+    <input type="text" name="password" placeholder="Enter Your password" >
     <br><br>
     <button class="btn btn-success" type="submit">login</a></button>
     </form>

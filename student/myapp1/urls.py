@@ -16,5 +16,8 @@ urlpatterns = [
     path('login/',views.login),
     path("login_save/",views.login_save),
     path('logout/',views.logout),
+    path('dashboard/',views.dashboard),
+    path('add_cookie/',views.add_cookie),
+    path('view_cookie',views.view_cookie),
 ]
 
