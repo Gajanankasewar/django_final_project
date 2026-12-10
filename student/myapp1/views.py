@@ -68,14 +68,15 @@ def login(request):
 def login_save(request):
     if request.method=="POST":
         
-        nm=request.POST["name"]
+        em=request.POST["email"]
         ps=request.POST["password"]
 
-        data=reg.objects.filter(fullname=nm,password=ps)
+        data=reg.objects.filter(email=em,password=ps)
         if data:
-            request.session['username']=nm   #session start
+            request.session['username']=em   #session start
             
-            return render(request,"dashboard.html")
+            # return render(request,"dashboard.html")
+            return redirect("/dashboard")
         else:
             return redirect("/login")
 

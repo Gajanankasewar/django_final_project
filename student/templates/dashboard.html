@@ -9,12 +9,15 @@
 </head>
 <body>
     {% include 'nav.html' %}
-    <H1>This is our Dashboard</H1>
+   <center> <H1>This is our Dashboard</H1>
     {{request.session.username}}
 
     {%for i in data %}
     <p>Welcome {{i.email}} To Our Dashboard</p>
-    <p>Hello{{i.name}}</p>
+    <p>Hello {{i.fullname}}</p>
     <a href="/logout" class="btn btn-success">logout</a>
+
+    {% endfor %}
+    </center>
 </body>
 </html>
