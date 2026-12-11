@@ -7,3 +7,8 @@ class reg(models.Model):
     password=models.CharField(max_length=30)
     contact=models.CharField(max_length=10)
     city=models.CharField(max_length=15,default="pune")
+
+class emp(models.Model):
+    email=models.CharField(max_length=20)
+    photo=models.FileField(upload_to='images')
+    

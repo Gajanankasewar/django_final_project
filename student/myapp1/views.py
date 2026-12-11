@@ -1,5 +1,5 @@
 from django.shortcuts import render,HttpResponse,redirect
-from .models import reg
+from .models import reg,emp
 
 # Create your views here.
 def home(request):
@@ -105,3 +105,18 @@ def add_cookie(request):
 def view_cookie(request):
     s=request.COOKIES["shirt"]
     return HttpResponse("The color of shirt is "+s)
+
+def fileupload(request):
+    return render(request,"fileupload.html")
+
+def file_save(request):
+    if request.method=="POST":
+        em=request.POST["email"]
+        ph=request.POST["photo"]
+
+        e=emp(email=em,photo=ph)
+        e.save()
+
+        return HttpResponse("Uploaded Succcessfully")
+    else:
+        return HttpResponse("error")

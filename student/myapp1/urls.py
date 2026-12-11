@@ -19,5 +19,7 @@ urlpatterns = [
     path('dashboard/',views.dashboard),
     path('add_cookie/',views.add_cookie),
     path('view_cookie',views.view_cookie),
+    path('fileupload',views.fileupload),
+    path('file_save',views.file_save),
 ]
 
