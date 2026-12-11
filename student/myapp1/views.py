@@ -112,10 +112,10 @@ def fileupload(request):
 def file_save(request):
     if request.method=="POST":
         em=request.POST["email"]
-        ph=request.POST["photo"]
+        ph=request.FILES["photo"]
 
         e=emp(email=em,photo=ph)
-        e.save()
+        e.save() 
 
         return HttpResponse("Uploaded Succcessfully")
     else:
