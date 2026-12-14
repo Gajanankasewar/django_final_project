@@ -21,5 +21,7 @@ urlpatterns = [
     path('view_cookie',views.view_cookie),
     path('fileupload',views.fileupload),
     path('file_save',views.file_save),
+    path('form',views.form),
+    path('submit_eq',views.submit_eq),
 ]
 

@@ -1,5 +1,6 @@
 from django.shortcuts import render,HttpResponse,redirect
-from .models import reg,emp
+from .models import reg,emp,student
+from .forms import stu_form
 
 # Create your views here.
 def home(request):
@@ -120,3 +121,23 @@ def file_save(request):
         return HttpResponse("Uploaded Succcessfully")
     else:
         return HttpResponse("error")
+
+
+def form(request):
+    s=stu_form()
+    return render(request,"form.html",{'s':s})
+
+def submit_eq(request):
+    if request.method=="POST":
+        fn=request.POST["fullname"]
+        em=request.POST["email"]
+        ps=request.POST["password"]
+        cn=request.POST["contact"]
+        
+
+        r=student(fullname=fn,email=em,password=ps,contact=cn)
+        r.save()
+
+        return HttpResponse("Registrer Succcessfully")
+    else:
+        return HttpResponse("Error")

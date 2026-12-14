@@ -1,3 +1,11 @@
 h1{
     color: purple;
 }
+img{
+    height: 500px;
+    width: 500px;
+    border-radius: 8px;
+}
+.p1{
+    color: orange;
+}
