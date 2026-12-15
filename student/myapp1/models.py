@@ -17,4 +17,9 @@ class student(models.Model):
     email=models.CharField(max_length=20)
     password=models.CharField(max_length=10)
     contact=models.CharField(max_length=10)
+    gender=models.CharField(max_length=10)
+    city=models.CharField(max_length=15)
+    course=models.CharField(max_length=20)
+
+
     

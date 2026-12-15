@@ -23,5 +23,6 @@ urlpatterns = [
     path('file_save',views.file_save),
     path('form',views.form),
     path('submit_eq',views.submit_eq),
+     path('student_graph/', views.student_graph, name='student_graph'),
 ]
 

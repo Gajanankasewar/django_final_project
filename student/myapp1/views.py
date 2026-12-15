@@ -127,17 +127,50 @@ def form(request):
     s=stu_form()
     return render(request,"form.html",{'s':s})
 
-def submit_eq(request):
-    if request.method=="POST":
-        fn=request.POST["fullname"]
-        em=request.POST["email"]
-        ps=request.POST["password"]
-        cn=request.POST["contact"]
-        
 
-        r=student(fullname=fn,email=em,password=ps,contact=cn)
+def submit_eq(request):
+    if request.method == "POST":
+        fn = request.POST["fullname"]
+        em = request.POST["email"]
+        ps = request.POST["password"]
+        cn = request.POST["contact"]
+        gn = request.POST["gender"]
+        ct = request.POST["city"]
+        cr = request.POST["course"]
+
+        r = student(
+            fullname=fn,
+            email=em,
+            password=ps,
+            contact=cn,
+            gender=gn,
+            city=ct,
+            course=cr
+        )
         r.save()
 
-        return HttpResponse("Registrer Succcessfully")
+        return HttpResponse("Registered Successfully")
     else:
         return HttpResponse("Error")
+
+
+
+from django.shortcuts import render
+from .models import student
+from django.db.models import Count
+
+def student_graph(request):
+
+    gender_data = student.objects.values('gender').annotate(total=Count('id'))
+
+    city_data = student.objects.values('city').annotate(total=Count('id'))
+
+    course_data = student.objects.values('course').annotate(total=Count('id'))
+
+    context = {
+        'gender_data': gender_data,
+        'city_data': city_data,
+        'course_data': course_data
+    }
+
+    return render(request, 'student_graph.html', context)

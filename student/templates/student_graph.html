@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Data Graph</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            padding: 30px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .chart-box {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Student Data Analysis</h1>
+
+    <div class="container">
+
+        <div class="chart-box">
+            <h2>Gender Wise Students</h2>
+            <canvas id="genderChart"></canvas>
+        </div>
+
+        <div class="chart-box">
+            <h2>City Wise Students</h2>
+            <canvas id="cityChart"></canvas>
+        </div>
+
+        <div class="chart-box">
+            <h2>Course Wise Students</h2>
+            <canvas id="courseChart"></canvas>
+        </div>
+
+    </div>
+
+<script>
+    // Gender Data
+    const genderLabels = [
+        {% for i in gender_data %}
+            "{{ i.gender }}",
+        {% endfor %}
+    ];
+
+    const genderCounts = [
+        {% for i in gender_data %}
+            {{ i.total }},
+        {% endfor %}
+    ];
+
+    // City Data
+    const cityLabels = [
+        {% for i in city_data %}
+            "{{ i.city }}",
+        {% endfor %}
+    ];
+
+    const cityCounts = [
+        {% for i in city_data %}
+            {{ i.total }},
+        {% endfor %}
+    ];
+
+    // Course Data
+    const courseLabels = [
+        {% for i in course_data %}
+            "{{ i.course }}",
+        {% endfor %}
+    ];
+
+    const courseCounts = [
+        {% for i in course_data %}
+            {{ i.total }},
+        {% endfor %}
+    ];
+
+    // Gender Chart
+    new Chart(document.getElementById('genderChart'), {
+        type: 'pie',
+        data: {
+            labels: genderLabels,
+            datasets: [{
+                data: genderCounts
+            }]
+        }
+    });
+
+    // City Chart
+    new Chart(document.getElementById('cityChart'), {
+        type: 'bar',
+        data: {
+            labels: cityLabels,
+            datasets: [{
+                label: 'Students',
+                data: cityCounts
+            }]
+        }
+    });
+
+    // Course Chart
+    new Chart(document.getElementById('courseChart'), {
+        type: 'doughnut',
+        data: {
+            labels: courseLabels,
+            datasets: [{
+                data: courseCounts
+            }]
+        }
+    });
+</script>
+</body>
+</html>
+
+
+</body>
+</html>
