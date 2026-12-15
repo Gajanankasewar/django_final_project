@@ -2,6 +2,8 @@ from django.shortcuts import render,HttpResponse,redirect
 from .models import reg,emp,student
 from .forms import stu_form
 
+from django.contrib import messages
+
 # Create your views here.
 def home(request):
     return render(request,"home.html")
@@ -23,9 +25,11 @@ def formsave(request):
         r=reg(fullname=fn,email=em,password=ps,contact=cn,city=ct)
         r.save()
 
-        return HttpResponse("Registrer Succcessfully")
+        messages.success(request,"Resgistration Successfully")
+        return redirect("/viewdata")
     else:
-        return HttpResponse("Error")
+        messages.warning(request,"Regisration Failed")
+        return redirect("/dashboard")
 
 
 def viewdata(request):
@@ -128,6 +132,8 @@ def form(request):
     return render(request,"form.html",{'s':s})
 
 
+
+
 def submit_eq(request):
     if request.method == "POST":
         fn = request.POST["fullname"]
@@ -167,10 +173,14 @@ def student_graph(request):
 
     course_data = student.objects.values('course').annotate(total=Count('id'))
 
+    chart_type = request.GET.get('chart_type', 'bar')
+
     context = {
+        'chart_type': chart_type,
         'gender_data': gender_data,
         'city_data': city_data,
         'course_data': course_data
     }
 
     return render(request, 'student_graph.html', context)
+

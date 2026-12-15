@@ -9,3 +9,13 @@ img{
 .p1{
     color: orange;
 }
+.form-meta{
+    border: 2px solid purple;
+    border-radius: 10px;
+    height: 500px;
+    width: 500px;
+}
+/* html, body {
+    background: powderblue !important;
+    min-height: 100%;
+} */

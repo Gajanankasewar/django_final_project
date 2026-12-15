@@ -6,7 +6,9 @@
     <title>Document</title>
 </head>
 <body>
+
     {% include 'nav.html' %}
+    {% include 'msg.html' %}
     <h1>Registered Students</h1>
 
     <table class=" table table-primary table-bordered">
@@ -39,5 +41,17 @@
         </tr>
         {% endfor %}
     </table>
+
+
+    <script>
+        setTimeout(()=>{
+            let a=document.getElementById("msg")
+            if(a)
+            {
+                a.remove();
+            }
+            }, 2000)
+        
+    </script>
 </body>
 </html>

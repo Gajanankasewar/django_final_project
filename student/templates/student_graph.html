@@ -31,12 +31,81 @@
             border-radius: 12px;
             box-shadow: 0 3px 10px rgba(0,0,0,0.1);
         }
+
+
+.chart-selection {
+    background: white;
+    max-width: 500px;
+    margin: 30px auto;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.10);
+    text-align: center;
+}
+
+.chart-selection label {
+    display: block;
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 12px;
+    color: #32105c;
+}
+
+.chart-selection select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d8c5fb;
+    border-radius: 8px;
+    font-size: 15px;
+    margin-bottom: 18px;
+    outline: none;
+    background: #f7f3fc;
+}
+
+.chart-selection select:focus {
+    border-color: #6b3fa0;
+}
+
+.chart-selection button {
+    background: #56349a;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.chart-selection button:hover {
+    background: #32105c;
+    transform: translateY(-2px);
+}
+
+
     </style>
 </head>
 
 <body>
 
     <h1>Student Data Analysis</h1>
+
+    
+<form method="GET" class="chart-selection">
+
+    <label>Select Chart Type</label>
+
+    <select name="chart_type">
+        <option value="bar" {% if chart_type == 'bar' %}selected{% endif %}>Bar Chart</option>
+        <option value="pie" {% if chart_type == 'pie' %}selected{% endif %}>Pie Chart</option>
+        <option value="doughnut" {% if chart_type == 'doughnut' %}selected{% endif %}>Doughnut Chart</option>
+    </select>
+
+    <button type="submit">Generate Chart</button>
+
+</form>
+
 
     <div class="container">
 
@@ -99,7 +168,7 @@
 
     // Gender Chart
     new Chart(document.getElementById('genderChart'), {
-        type: 'pie',
+       type: '{{ chart_type }}',
         data: {
             labels: genderLabels,
             datasets: [{
@@ -110,7 +179,7 @@
 
     // City Chart
     new Chart(document.getElementById('cityChart'), {
-        type: 'bar',
+        type: '{{ chart_type }}',
         data: {
             labels: cityLabels,
             datasets: [{
@@ -122,7 +191,7 @@
 
     // Course Chart
     new Chart(document.getElementById('courseChart'), {
-        type: 'doughnut',
+        type: '{{ chart_type }}',
         data: {
             labels: courseLabels,
             datasets: [{
