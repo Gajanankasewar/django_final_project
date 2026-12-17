@@ -1,6 +1,9 @@
 from django.contrib import admin
 from django.urls import path,include
 
+from django.conf import settings
+from django.conf.urls.static import static
+
 from .import views
 urlpatterns = [
     
@@ -23,6 +26,8 @@ urlpatterns = [
     path('file_save',views.file_save),
     path('form',views.form),
     path('submit_eq',views.submit_eq),
-     path('student_graph/', views.student_graph, name='student_graph'),
+    path('student_graph/', views.student_graph, name='student_graph'),
+    path('view_image',views.view_image),
 ]
 
+urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

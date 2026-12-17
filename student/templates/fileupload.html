@@ -1,22 +1,101 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    {% include 'nav.html'  %}
-    <h2>Document Upload Form</h2>
-    <center>
-    <form action="file_save" method="post" enctype="multipart/form-data">
-        {% csrf_token %}
-        <input type="text" name="email" placeholder="Enter Your Email">
-        <br><br>
-        <input type="file" name="photo" placeholder="Upload Your file">
+    <title>Image Upload</title>
 
-        <button class="btn btn-warning">upload</button>
-    </form>
-    </center>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+<body class="bg-light">
+
+    {% include 'nav.html' %}
+
+    <div class="container mt-5">
+
+        <h2 class="text-center mb-4">AI Image Analyzer</h2>
+
+        <!-- Upload Form -->
+        <div class="card shadow-sm mx-auto mb-5" style="max-width: 550px;">
+
+            <div class="card-body p-4">
+
+                <h4 class="text-center mb-4">Upload Your Image</h4>
+
+                <form action="/file_save" method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" name="email"
+                               class="form-control"
+                               placeholder="Enter Your Email" required>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Choose Image</label>
+                        <input type="file" name="photo"
+                               class="form-control"
+                               accept="image/*" required>
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary">
+                            Upload Image
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+
+        <!-- Uploaded Image Details -->
+
+        <h3 class="text-center mb-4">Uploaded Image Details</h3>
+
+        {% if data %}
+
+        <div class="card shadow-sm mx-auto mb-5" style="max-width: 750px;">
+
+            <div class="card-body p-4">
+
+                <h5>Email</h5>
+                <p>{{ data.email }}</p>
+
+                <hr>
+
+                <h5 class="mb-3">Uploaded Image</h5>
+
+                <div class="text-center mb-4">
+                    <img src="{{ data.photo.url }}"
+                         alt="Uploaded Image"
+                         class="img-fluid rounded"
+                         style="max-height: 350px;">
+                </div>
+
+                <hr>
+
+                <h5 class="mb-3">AI Generated Description</h5>
+
+                <div class="p-3 bg-light border rounded">
+                    {{ data.description|safe }}
+                </div>
+
+            </div>
+        </div>
+
+        {% else %}
+
+        <p class="text-center text-muted">
+            No Image Uploaded Yet
+        </p>
+
+        {% endif %}
+
+    </div>
+
 </body>
 </html>

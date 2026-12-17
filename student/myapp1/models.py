@@ -11,6 +11,7 @@ class reg(models.Model):
 class emp(models.Model):
     email=models.CharField(max_length=20)
     photo=models.FileField(upload_to='images')
+    description = models.TextField()
 
 class student(models.Model):
     fullname=models.CharField(max_length=20)

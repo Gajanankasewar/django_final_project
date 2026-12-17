@@ -4,6 +4,21 @@ from .forms import stu_form
 
 from django.contrib import messages
 
+
+import os
+from dotenv import load_dotenv
+from google import genai
+from google.genai import types
+
+import markdown
+
+load_dotenv()
+print(os.getenv("GEMINI_API_KEY") is not None)
+
+client = genai.Client(
+    api_key=os.getenv("GEMINI_API_KEY")
+)
+
 # Create your views here.
 def home(request):
     return render(request,"home.html")
@@ -62,9 +77,11 @@ def form_update(request):
         ct=request.POST["city"]
 
         reg.objects.filter(id=id).update(fullname=fn,email=em,password=ps,contact=cn,city=ct)
+        messages.success(request,"Updation completed Successfully")
         return redirect("/viewdata")
     else:
-        return "Error"     
+        messages.warning(request,"Error")
+        return redirect("/viewdata")    
 
 
 def login(request):
@@ -81,11 +98,15 @@ def login_save(request):
             request.session['username']=em   #session start
             
             # return render(request,"dashboard.html")
+            
+            messages.success(request,"Login Successfully")
             return redirect("/dashboard")
         else:
+            messages.warning(request,"Login Failed")
             return redirect("/login")
 
-
+    else:
+        return HttpResponse("Error")
 
 def dashboard(request):
     if request.session.get("username") is not None:
@@ -114,17 +135,43 @@ def view_cookie(request):
 def fileupload(request):
     return render(request,"fileupload.html")
 
+
 def file_save(request):
-    if request.method=="POST":
-        em=request.POST["email"]
-        ph=request.FILES["photo"]
+    if request.method == "POST":
+        em = request.POST["email"]
+        ph = request.FILES["photo"]
 
-        e=emp(email=em,photo=ph)
-        e.save() 
+        e = emp(email=em, photo=ph, description="Generating description...")
+        e.save()
 
-        return HttpResponse("Uploaded Succcessfully")
-    else:
-        return HttpResponse("error")
+        try:
+            ph.seek(0)
+            image_bytes = ph.read()
+            image_type = ph.content_type
+
+            response = client.models.generate_content(
+                model="gemini-3.8-flash",
+                contents=[
+                    "Describe this image briefly. Identify important objects, colors and details.",
+                    types.Part.from_bytes(
+                        data=image_bytes,
+                        mime_type=image_type
+                    )
+                ]
+            )
+
+            e.description = response.text
+            e.save()
+
+        except Exception as error:
+            e.description = "Description could not be generated. Please try again."
+            e.save()
+            print(error)
+
+        return redirect("/view_image")
+
+    return HttpResponse("error")
+
 
 
 def form(request):
@@ -184,3 +231,11 @@ def student_graph(request):
 
     return render(request, 'student_graph.html', context)
 
+
+def view_image(request):
+    data = emp.objects.last()
+
+    if data:
+        data.description = markdown.markdown(data.description)
+
+    return render(request, "fileupload.html", {'data': data})
